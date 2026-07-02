@@ -87,12 +87,12 @@ public class ProductServiceImpl implements ProductService{
         Pageable pageDetails = PageRequest.of(pageNumber, pageSize, sortByAndOrder);
         Specification<Product> spec = Specification.unrestricted();
         if(keyword != null && !keyword.isEmpty()){
-            spec = spec.and((root,query,criteriaBuilder)) ->
-            criteriaBuilder.like(criteriaBuilder.lower(root.get("productName")), "%" + keyword.toLowerCase() + "%");
+            spec = spec.and((root,query,criteriaBuilder) ->
+            criteriaBuilder.like(criteriaBuilder.lower(root.get("productName")), "%" + keyword.toLowerCase() + "%"));
         }
         if(category != null && !category.isEmpty()){
-            spec = spec.and((root,query,criteriaBuilder)) ->
-            criteriaBuilder.like(root.get("category").get("categoryName"), category);
+            spec = spec.and((root,query,criteriaBuilder) ->
+            criteriaBuilder.like(root.get("category").get("categoryName"), category));
         }
         Page<Product> pageProducts = productRepository.findAll(spec,pageDetails);
         List<Product> products = pageProducts.getContent();
