@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { FaShoppingCart } from "react-icons/fa";
-import truncateText from "./truncateText";
+import truncateText from "../../utils/truncateText";
+import ProductViewModal from "./ProductViewModal";
 
 const ProductCard = ({
     productId,
@@ -78,7 +79,13 @@ const ProductCard = ({
                     </button>
                 </div>
             </div>
-        </div>
+                        <ProductViewModal
+                            open={openProductViewModal}
+                            setOpen={setOpenProductViewModal}
+                            product={selectedViewProduct}
+                            isAvailable={isAvailable}
+                        />
+                    </div>
     )
 }
 
