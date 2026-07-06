@@ -12,14 +12,18 @@ const ProductCard = ({
     price,
     discount,
     specialPrice,
+    about = false
 }) => {
     const [openProductViewModal, setOpenProductViewModal] = useState(false);
     const btnLoader = false;
     const [selectedViewProduct, setSelectedViewProduct] = useState("");
     const isAvailable = quantity && Number(quantity) > 0;
     const handleProductView = (product) => {
-        setSelectedViewProduct(product);
-        setOpenProductViewModal(true);
+        if (!about) {
+            setSelectedViewProduct(product);
+            setOpenProductViewModal(true);
+        }
+
     };
     return (
         <div className="border rounded-lg shadow-xl overflow-hidden transition-shadow duration-300">
@@ -57,7 +61,7 @@ const ProductCard = ({
                 <div className="min-h-20 max-h-20">
                     <p className="text-gray-600 text-sm">{truncateText(description, 80)}</p>
                 </div>
-                <div className="flex items-center justify-between">
+                {!about && (<div className="flex items-center justify-between">
                     {specialPrice ? (
                     <div className="flex flex-col">
                         <span className="text-gray-400 line-through">${Number(price).toFixed(2)}</span>
@@ -77,7 +81,8 @@ const ProductCard = ({
                         <FaShoppingCart className="mr-2 "/>
                         {isAvailable ? "Add to Cart" : "Stock Out"}
                     </button>
-                </div>
+                </div>)}
+                
             </div>
                         <ProductViewModal
                             open={openProductViewModal}
