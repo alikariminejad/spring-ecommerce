@@ -1,5 +1,9 @@
 import { HiOutlineTrash } from "react-icons/hi";
 import SetQuantity from "./SetQuantity";
+import { useDispatch } from "react-redux";
+import { increaseCartQuantity } from "../../store/actions";
+import toast from "react-hot-toast";
+import { useState } from "react";
 
 const ItemContent = ({
     productId,
@@ -13,6 +17,17 @@ const ItemContent = ({
     cartId,
 }) => {
     const [currentQuantity, setCurrentQuantity] = useState(quantity);
+
+    const dispatch = useDispatch();
+
+    const hadnleQtyIncrease = (cartItems) => {
+        dispatch(increaseCartQuantity(
+            cartItems,
+            toast,
+            currentQuantity,
+        setCurrentQuantity));
+    };
+
     return (
         <div className="grid md:grid-cols-5 grid-cols-4 md:text-md text-sm gap-4 items-center border-[1px] border-slate-200 rounded-md lg:px-4 py-4 p-2">
             <div className="md:col-span-2 justify-self-start flex flex-col gap-2">
@@ -40,7 +55,15 @@ const ItemContent = ({
                 <SetQuantity
                     quantity={currentQuantity}
                     carCounter={true}
-                    handleQtyIncrease={()=>{}}
+                    handleQtyIncrease={() => hadnleQtyIncrease({
+                        image,
+                        productName,
+                        description,
+                        specialPrice,
+                        price,
+                        productId,
+                        quantity,
+                    })}
                     handleQtyDecrease={()=>{}}/>
             </div>
 
