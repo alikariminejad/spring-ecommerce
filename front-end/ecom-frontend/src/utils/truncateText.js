@@ -1,4 +1,4 @@
-const truncateText = (text, charLimit = 90) => {
+export const truncateText = (text, charLimit = 90) => {
     if (text?.Length > charLimit) {
         return text.slice(0, charLimit) + "...";
     }
