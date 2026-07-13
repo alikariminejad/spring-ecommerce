@@ -24,7 +24,7 @@ const InputField = ({
                         ? { value: min, message: `Minimum ${min} characters is required` }
                         : null,
                     pattern:
-                        type === email
+                        type === "email"
                             ? {
                                 value: /^[a-zA-Z0-9]+@(?:[a-zA-Z0-9]+\.)+com+$/,
                                 message: "Invalid email"
@@ -43,3 +43,5 @@ const InputField = ({
         </div>
     );
 };
+
+export default InputField;
