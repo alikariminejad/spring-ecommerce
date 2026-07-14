@@ -6,12 +6,13 @@ import { AiOutlineLogin } from "react-icons/ai";
 import InputField from "../shared/InputField";
 import { Link } from "react-router-dom";
 import { useDispatch } from "react-redux";
-import { authenticateSignInUser } from "../../store/actions";
+import { authenticateSignInUser, registerNewUser } from "../../store/actions";
 import toast from "react-hot-toast";
 import { FaUserPlus } from 'react-icons/fa';
 
 const Register = () => {
     const navigate = useNavigate();
+    const dispatch = useDispatch();
     const [loader, setLoader] = useState(false);
     const {
         register,
@@ -25,7 +26,7 @@ const Register = () => {
 
     const registerHandler = async (data) => {
         console.log("Register click");
-        dispatch(authenticateSignInUser(data, toast, reset, navigate, setLoader));
+        dispatch(registerNewUser(data, toast, reset, navigate, setLoader));
     };
 
     return (
