@@ -28,7 +28,7 @@ const AddAddressForm = ({address, setOpenAddressModal}) => {
         dispatch(addUpdateUserAddress(
             data,
             toast,
-            adderss?.addressId,
+            address?.addressId,
             setOpenAddressModal
         ));
     };
@@ -45,7 +45,7 @@ const AddAddressForm = ({address, setOpenAddressModal}) => {
                     <InputField
                         label="Building Name"
                         required
-                        id="building"
+                        id="buildingName"
                         type="text"
                         message="*Building is required"
                         placeholder="Enter Building Name"
