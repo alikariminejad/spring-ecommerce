@@ -6,12 +6,13 @@ import { AiOutlineLogin } from "react-icons/ai";
 import InputField from "../shared/InputField";
 import { Link } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
-import { authenticateSignInUser } from "../../store/actions";
+import { addUpdateUserAddress, authenticateSignInUser } from "../../store/actions";
 import toast from "react-hot-toast";
 import Spinners from "../shared/Spinners";
 import { FaAddressCard } from 'react-icons/fa';
 
-const AddAddressForm = () => {
+const AddAddressForm = ({address, setOpenAddressModal}) => {
+    const dispatch = useDispatch();
     const { btnLoader } = useSelector((state) => state.errors);
     const {
         register,
@@ -24,7 +25,12 @@ const AddAddressForm = () => {
     })
 
     const onSaveAddressHandler = async (data) => {
-        console.log("Login clicked");
+        dispatch(addUpdateUserAddress(
+            data,
+            toast,
+            adderss?.addressId,
+            setOpenAddressModal
+        ));
     };
 
   return (
