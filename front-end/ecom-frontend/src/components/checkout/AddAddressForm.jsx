@@ -1,4 +1,4 @@
-import React from 'react'
+import React, { useEffect } from 'react'
 import { useState } from "react";
 import { useForm } from "react-hook-form";
 import { useNavigate } from "react-router-dom";
@@ -18,6 +18,7 @@ const AddAddressForm = ({address, setOpenAddressModal}) => {
         register,
         handleSubmit,
         reset,
+        setValue,
         formState: { errors },
     } = useForm({
         mode: "onTouched",
@@ -33,13 +34,27 @@ const AddAddressForm = ({address, setOpenAddressModal}) => {
         ));
     };
 
+    useEffect(() => {
+        if (address?.addressId) {
+            setValue("buildingName", address?.buildingName);
+            setValue("city", address?.city);
+            setValue("street", address?.street);
+            setValue("state", address?.state);
+            setValue("pincode", address?.pincode);
+            setValue("country", address?.country);
+        }
+    }, [address]);
+
   return (
         <div className="">
             <form onSubmit={handleSubmit(onSaveAddressHandler)}
                 className="">
                 <div className="flex justify-center items-center mb-4 font-semibold text-2xl text-slate-800 py-2 px-4">
-                    <FaAddressCard className="mr-2 text-2xl" />
-                    Add Address
+                  <FaAddressCard className="mr-2 text-2xl" />
+                  {!address?.addressId
+                      ? "Add Address"
+                    : "Update Address"}
+                    
                 </div>
                 <div className="flex flex-col gap-4">
                     <InputField
