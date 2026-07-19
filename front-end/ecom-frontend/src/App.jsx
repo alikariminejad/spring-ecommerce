@@ -12,6 +12,7 @@ import LogIn from './components/auth/Login'
 import PrivateRoute from './components/PrivateRoute'
 import Register from './components/auth/Register'
 import Checkout from './components/checkout/checkout'
+import AdminLayout from './components/admin/AdminLayout'
 
 function App() {
 
@@ -33,7 +34,10 @@ function App() {
             <Route path='/' element={<PrivateRoute publicPage />} >
                 <Route path='/login' element={<LogIn/>} />
                 <Route path='/register' element={<Register/>} />
-            </Route>
+          </Route>
+          <Route path='/' element={<PrivateRoute />}>
+            <Route path='/admin' element={<AdminLayout/>} />
+          </Route>
         </Routes>
       </Router>
       <Toaster position='top-center' />
