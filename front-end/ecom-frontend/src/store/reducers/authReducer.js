@@ -19,6 +19,8 @@ export const authReducer = (state = initialState, action) => {
             return { ...state, selectUserCheckoutAddress: null };
         case "CLIENT_SECRET":
             return { ...state, clientSecret: action.payload };
+        case "REMOVE_CLIENT_SECRET_ADDRESS":
+            return { ...state, clientSecret: null, selectedUserCheckoutAddress:null};
         case "LOG_OUT":
             return { user:null, address:null,};
         default:

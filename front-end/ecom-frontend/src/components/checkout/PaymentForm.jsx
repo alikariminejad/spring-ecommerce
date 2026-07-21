@@ -8,7 +8,11 @@ const PaymentForm = ({clientSecret, totalPrice}) => {
     const [errorMessage, setErrorMessage] = useState("");
 
     const handleSubmit = async (e) => {
-
+        e.preventDefault();
+        if (!stripe || !elements) {
+            return;
+        }
+        const { error: submitError } = await elements.submit();
     };
 
     const paymentElementOptions = {
@@ -16,6 +20,18 @@ const PaymentForm = ({clientSecret, totalPrice}) => {
     }
 
     const isLoading = !clientSecret || !stripe || !elements;
+
+    const { error } = await stripe.confirmPayment({
+        elements,
+        clientSecret,
+        confirmParams: {
+            return_url: `${import.meta.env.VITE_FRONTEND_URL}/order-confirm`,
+        },
+    });
+    if (error) {
+        setErrorMessage(error.message);
+        return false;
+    }
 
     return (
         <form onSubmit={handleSubmit} className='max-w-lg mx-auto p-4'>
