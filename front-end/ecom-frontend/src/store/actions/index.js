@@ -274,9 +274,10 @@ export const createStripePaymentSecret = (totalPrice) => async (dispatch, getSta
 
 export const stripePaymentConfirmation = (setErrorMessage, setLoading, toast) => async (dispatch, getState) => {
     try {
-        const { response } = await api.post("/order/users/payments/online", {
+        const response = await api.post("/order/users/payments/online", {
         });
         if (response.data) {
+            localStorage.removeItem("CHECKOUT_ADDRESS");
             localStorage.removeItem("cartItems");
             localStorage.removeItem("client-secret")
             dispatch({ type: "REMOVE_CLIENT_SECRET_ADDRESS"});
