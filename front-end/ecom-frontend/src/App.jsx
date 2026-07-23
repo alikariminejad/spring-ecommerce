@@ -37,13 +37,12 @@ function App() {
                 <Route path='/login' element={<LogIn/>} />
                 <Route path='/register' element={<Register/>} />
           </Route>
-          <Route path='/admin' element={<PrivateRoute  />} >
+          <Route path='/' element={<PrivateRoute  />} >
                 <Route path='/login' element={<LogIn/>} />
                 <Route path='/register' element={<Register/>} />
           </Route>
-          <Route path='/' element={<PrivateRoute />}>
+          <Route path='/' element={<PrivateRoute adminOnly />}>
             <Route path='/admin' element={<AdminLayout />} />
-            <Route path=''/>
           </Route>
         </Routes>
       </Router>
