@@ -66,10 +66,12 @@ public class AuthController {
 
     @GetMapping("/sellers")
     public ResponseEntity<?> getAllSellers(
-            @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER, required = false) Integer pageNumber
-    ) {
+            @RequestParam(name = "pageNumber", defaultValue = AppConstants.PAGE_NUMBER, required = false) Integer pageNumber) {
+
         Sort sortByAndOrder = Sort.by(AppConstants.SORT_USERS_BY).descending();
-        Pageable pageDetails = PageRequest.of(pageNumber, Integer.parseInt(AppConstants.PAGE_SIZE), sortByAndOrder);
+        Pageable pageDetails = PageRequest.of(pageNumber,
+                Integer.parseInt(AppConstants.PAGE_SIZE), sortByAndOrder);
+
         return ResponseEntity.ok(authService.getAllSellers(pageDetails));
     }
 }
