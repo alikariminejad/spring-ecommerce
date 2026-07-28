@@ -65,3 +65,5 @@ const Sellers = () => {
     </React.Fragment>
   );
 };
+
+export default Sellers;
