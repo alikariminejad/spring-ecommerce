@@ -35,6 +35,8 @@ const useProductFilter = () => {
 export const useDashboardProductFilter = () => {
     const [searchParams] = useSearchParams();
     const dispatch = useDispatch();
+    const { user } = useSelector((state) => state.auth);
+    const isAdmin = user && user?.roles?.includes("ROLE_ADMIN");
 
     useEffect(() => {
         const params = new URLSearchParams();
@@ -43,7 +45,7 @@ export const useDashboardProductFilter = () => {
         params.set("pageNumber", currentPage - 1);
 
         const queryString = params.toString();
-        dispatch(dashboardProductsAction(queryString));
+        dispatch(dashboardProductsAction(queryString, isAdmin));
     }, [dispatch, searchParams]);
 };
 
