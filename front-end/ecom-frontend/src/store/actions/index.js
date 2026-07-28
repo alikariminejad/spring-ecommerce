@@ -403,11 +403,12 @@ export const deleteProduct =
         }
     };
 
-export const addNewProductFromDashboard = (sendData, toast, reset, setLoader, setOpen) =>
+export const addNewProductFromDashboard = (sendData, toast, reset, setLoader, setOpen, isAdmin) =>
     async (dispatch, getState) => {
         try {
             setLoader(true);
-            await api.post(`/admin/categories/${sendData.categoryId}/product`, sendData);
+            const endpoint = isAdmin ? "/admin/categories/" : "/seller/categories/";
+            await api.post(`${endpoint}${productId}/product`, sendData);
             toast.success("Product Created Successfully");
             reset();
             setLoader(false);
