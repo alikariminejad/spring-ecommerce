@@ -330,10 +330,11 @@ export const getOrdersForDashboard = (queryString, isAdmin) => async (dispatch) 
     }
 };
 
-export const updateOrderStatusFromDashboard = (orderId, orderStatus, toast, setLoader) => async(dispatch, getState) => {
+export const updateOrderStatusFromDashboard = (orderId, orderStatus, toast, setLoader, isAdmin) => async(dispatch, getState) => {
     try {
         setLoader(true);
-        const { data } = await api.put(`/admin/orders/${orderId}/status`, {status: orderStatus});
+        const endpoint = isAdmin ? "/admin/orders/" : "/seller/orders/";
+        const { data } = await api.put(`${endpoint}${orderId}/status`, {status: orderStatus});
         toast.success(data.message || "Order updated successfully")
         await dispatch(getOrdersForDashboard());
     } catch (error) {
