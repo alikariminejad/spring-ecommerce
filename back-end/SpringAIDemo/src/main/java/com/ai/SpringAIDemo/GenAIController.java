@@ -7,6 +7,7 @@ import org.springframework.web.bind.annotation.RequestParam;
 import org.springframework.web.bind.annotation.RestController;
 
 import java.io.IOException;
+import java.util.List;
 
 @RestController
 public class GenAIController {
@@ -30,9 +31,10 @@ public class GenAIController {
     }
 
     @GetMapping("/generate-images")
-    public void generateImages(HttpServletResponse response, @RequestParam String prompt) throws IOException {
+    public List<String> generateImages(HttpServletResponse response, @RequestParam String prompt) throws IOException {
         ImageResponse imageResponse = imageService.generateImage(prompt);
-        String imageUrl = imageResponse.getResult().getOutput().getUrl();
-        response.sendRedirect(imageUrl);
+        List<String> imageUrls = imageResponse.getResults().stream()
+                .map(res->res.getOutput().getUrl()).toList();
+        return imageUrls;
     }
 }
