@@ -15,15 +15,20 @@ public class ImageService {
         this.openAiImageModel = openAiImageModel;
     }
 
-    public ImageResponse generateImage(String prompt){
+    public ImageResponse generateImage(String prompt,
+                                       String quality,
+                                       int n,
+                                       int width,
+                                       int height
+                                       ){
         ImageResponse image = openAiImageModel.call(
                 new ImagePrompt(prompt,
                         OpenAiImageOptions.builder()
                                 .model("dall-e-2")
-                                .quality("hd")
-                                .n(3)
-                                .height(1024)
-                                .width(1024).build())
+                                .quality(quality)
+                                .n(n)
+                                .height(height)
+                                .width(width).build())
         );
         return image;
     }

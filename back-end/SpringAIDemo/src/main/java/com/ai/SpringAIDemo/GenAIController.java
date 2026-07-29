@@ -31,8 +31,13 @@ public class GenAIController {
     }
 
     @GetMapping("/generate-images")
-    public List<String> generateImages(HttpServletResponse response, @RequestParam String prompt) throws IOException {
-        ImageResponse imageResponse = imageService.generateImage(prompt);
+    public List<String> generateImages(HttpServletResponse response,
+                                       @RequestParam String prompt,
+                                       @RequestParam(defaultValue = "hd") String quality,
+                                       @RequestParam(defaultValue = "1") int n,
+                                       @RequestParam(defaultValue = "1024") int width,
+                                       @RequestParam(defaultValue = "1024") int height) throws IOException {
+        ImageResponse imageResponse = imageService.generateImage(prompt, quality, n, width, height);
         List<String> imageUrls = imageResponse.getResults().stream()
                 .map(res->res.getOutput().getUrl()).toList();
         return imageUrls;
