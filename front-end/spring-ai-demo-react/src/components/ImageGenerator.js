@@ -4,14 +4,24 @@ function ImageGenerator() {
     const [prompt, setPrompt] = useState('');
     const [imageUrls, setImageUrls] = useState([]);
     const generateImage = async () => {
-        try {
-            const response = await fetch(`http://localhost:8080/generate-image?prompt=${prompt}`);
-            const urls = await response.json();
-            setImageUrls(urls);
-        } catch (error) {
-            console.error("Error generating image: ", error)
+    try {
+        const response = await fetch(`http://localhost:8080/generate-image?prompt=${prompt}`);
+        const data = await response.json();
+
+        if (Array.isArray(data)) {
+            setImageUrls(data);
+        } else if (typeof data === 'string') {
+            setImageUrls([data]);
+        } else if (data && typeof data.url === 'string') {
+            setImageUrls([data.url]);
+        } else {
+            setImageUrls([]);
         }
-    };
+    } catch (error) {
+        console.error("Error generating image: ", error);
+        setImageUrls([]);
+    }
+};
 
     return (
         <div className="tab-content">
